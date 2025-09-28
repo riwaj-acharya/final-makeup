@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PrivateComm — Chat · Voice · Video</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Auth -->
+    <section id="auth" class="card center">
+      <h1>PrivateComm</h1>
+      <div id="auth-forms">
+        <div id="signup-form" class="auth-box">
+          <h2>Create account</h2>
+          <input id="su-username" placeholder="username" />
+          <input id="su-password" type="password" placeholder="password" />
+          <button id="su-btn" class="btn">Sign up</button>
+          <p class="small">Already a user? <a href="#" id="to-login">Login</a></p>
+        </div>
+
+        <div id="login-form" class="auth-box hidden">
+          <h2>Log in</h2>
+          <input id="li-username" placeholder="username" />
+          <input id="li-password" type="password" placeholder="password" />
+          <button id="li-btn" class="btn">Login</button>
+          <p class="small">New here? <a href="#" id="to-signup">Sign up</a></p>
+        </div>
+      </div>
+      <p class="muted small">Everything in this demo stays in your browser. For remote calls use manual signaling (copy/paste).</p>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="card hidden">
+      <header class="dash-header">
+        <h2>Welcome, <span id="me-username"></span></h2>
+        <div>
+          <button id="logout" class="btn ghost">Logout</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <div class="panel">
+          <h3>Create Meeting</h3>
+          <input id="create-room-name" placeholder="Meeting room name" />
+          <input id="create-room-pass" placeholder="Meeting password" />
+          <button id="create-room-btn" class="btn">Create</button>
+        </div>
+
+        <div class="panel">
+          <h3>Join Meeting</h3>
+          <input id="join-room-name" placeholder="Meeting room name" />
+          <input id="join-room-pass" placeholder="Meeting password" />
+          <button id="join-room-btn" class="btn">Join</button>
+        </div>
+
+        <div class="panel">
+          <h3>Your Info</h3>
+          <p><strong>Username:</strong> <span id="info-username"></span></p>
+          <p><strong>Stored Rooms:</strong> <span id="info-rooms">0</span></p>
+          <button id="clear-my-data" class="btn danger">Delete my local data</button>
+        </div>
+      </div>
+
+      <footer class="muted small">Tip: To connect remotely with another person, use the "Manual signaling" panel inside a meeting (copy/paste offer & answer).</footer>
+    </section>
+
+    <!-- Meeting -->
+    <section id="meeting" class="hidden">
+      <header class="meeting-header">
+        <div class="room-info">
+          <h3 id="room-title">Room</h3>
+          <p class="muted">User: <span id="meeting-username"></span></p>
+        </div>
+        <div class="meeting-actions">
+          <button id="leave-room" class="btn ghost">Leave</button>
+          <button id="delete-room" class="btn danger">Delete chat & room</button>
+        </div>
+      </header>
+
+      <main class="meeting-main">
+        <aside class="left-col">
+          <div class="video-area">
+            <video id="localVideo" autoplay playsinline muted class="video-box"></video>
+            <video id="remoteVideo" autoplay playsinline class="video-box remote"></video>
+            <div class="media-controls">
+              <button id="toggle-audio" class="btn small">Toggle Mic</button>
+              <button id="toggle-video" class="btn small">Toggle Cam</button>
+              <button id="start-call" class="btn small">Start Call</button>
+              <button id="hangup" class="btn small ghost">Hang Up</button>
+            </div>
+          </div>
+
+          <div class="signaling">
+            <h4>Manual signaling (copy/paste)</h4>
+            <div class="sig-row">
+              <textarea id="create-offer" placeholder="Local offer / answer"></textarea>
+              <div class="sig-buttons">
+                <button id="make-offer" class="btn">Make Offer</button>
+                <button id="accept-offer" class="btn">Accept Offer (Paste remote offer then click)</button>
+                <button id="set-answer" class="btn">Set Remote Answer (Paste)</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="right-col">
+          <div class="chat-top">
+            <div class="username-setting">
+              <input id="meeting-username-input" placeholder="Display name in meeting" />
+              <button id="set-username" class="btn small">Set</button>
+            </div>
+            <div class="chat-controls">
+              <button id="emoji-btn" class="btn small">😊</button>
+              <label class="btn small file-btn">📎
+                <input type="file" id="file-input" />
+              </label>
+              <button id="send-file" class="btn small">Send</button>
+            </div>
+          </div>
+
+          <div id="chat-window" class="chat-window"></div>
+
+          <div class="chat-input-row">
+            <input id="chat-input" placeholder="Type a message..." />
+            <button id="send-chat" class="btn">Send</button>
+          </div>
+
+          <div class="bottom-actions">
+            <button id="end-meeting" class="btn danger">End meeting (delete local chat)</button>
+            <button id="leave-only" class="btn ghost">Leave (keep chat)</button>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
